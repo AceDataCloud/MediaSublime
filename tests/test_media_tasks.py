@@ -20,8 +20,6 @@ class TaskResults(unittest.TestCase):
                     result.update(row)
                 if name == 'happyhorse':
                     row['state'] = 'succeeded'
-                if name == 'midjourney':
-                    result.update(row, success=True, progress=100)
                 if name == 'wan':
                     result.update(row, success=True, state='completed')
                 self.assertEqual(media_tasks.media_links(name, 'example', {'id': 'example', 'response': result}), [url])
@@ -51,17 +49,11 @@ class TaskResults(unittest.TestCase):
             client.close.assert_called_once()
 
     def test_new_services_only_return_completed_assets(self):
-        image = 'https://example.com/grid.png'
-        raw_image = 'https://example.com/original.png'
         video = 'https://example.com/film.mp4'
         preview = 'https://example.com/preview.mp4'
         results = (
             ('happyhorse', {'data': [{'video_url': preview, 'state': 'processing'},
                                      {'video_url': video, 'state': 'succeeded'}]}, [video]),
-            ('midjourney', {'success': True, 'progress': 100, 'image_url': image,
-                            'raw_image_url': raw_image}, [raw_image]),
-            ('midjourney', {'success': True, 'progress': 100, 'image_url': image,
-                            'raw_image_url': 'https://user@example.com/invalid'}, [image]),
             ('wan', {'success': True, 'state': 'completed', 'video_url': video}, [video]),
         )
         for service, result, expected in results:
@@ -70,7 +62,6 @@ class TaskResults(unittest.TestCase):
                 self.assertEqual(media_tasks.media_links(service, 'id', record), expected)
         unfinished = (
             ('happyhorse', {'data': [{'video_url': preview, 'state': 'failed'}]}),
-            ('midjourney', {'success': True, 'progress': 75, 'image_url': image}),
             ('wan', {'success': True, 'state': 'processing', 'video_url': preview}),
         )
         for service, result in unfinished:

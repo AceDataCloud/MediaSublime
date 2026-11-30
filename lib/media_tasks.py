@@ -17,7 +17,6 @@ SERVICES = {
     'veo': ('Veo', 'video', 'video_url'),
     'hailuo': ('Hailuo', 'video', 'video_url'),
     'happyhorse': ('HappyHorse', 'video', 'video_url'),
-    'midjourney': ('Midjourney', 'image', 'image_url'),
     'wan': ('Wan', 'video', 'video_url'),
 }
 
@@ -49,26 +48,19 @@ def media_links(service, task_id, record):
         rows = [data.get('content')] if isinstance(data, dict) else []
     elif service == 'kling':
         rows = [result]
-    elif service == 'midjourney':
-        completed = result.get('success') is True and result.get('progress', 100) == 100
-        rows = [result] if completed else []
     elif service == 'wan':
         completed = result.get('success') is True and result.get('state', 'completed') == 'completed'
         rows = [result] if completed else []
     else:
         rows = data if isinstance(data, list) else []
     field = SERVICES[service][2]
-    fields = ('raw_image_url', field) if service == 'midjourney' else (field,)
     links = []
     for row in rows:
         if not isinstance(row, dict) or (service == 'happyhorse' and row.get('state') != 'succeeded'):
             continue
-        for candidate_field in fields:
-            url = public_url(row.get(candidate_field))
-            if url:
-                if url not in links:
-                    links.append(url)
-                break
+        url = public_url(row.get(field))
+        if url and url not in links:
+            links.append(url)
     if not links:
         raise ValueError('This task has no public asset URL yet. Check its status in your service account.')
     return links

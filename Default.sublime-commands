@@ -11,7 +11,6 @@
     {"caption": "Ace Media Tasks: Veo - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "veo"}},
     {"caption": "Ace Media Tasks: Hailuo - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "hailuo"}},
     {"caption": "Ace Media Tasks: HappyHorse - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "happyhorse"}},
-    {"caption": "Ace Media Tasks: Midjourney - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "midjourney"}},
     {"caption": "Ace Media Tasks: Wan - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "wan"}},
     {"caption": "Ace Media Tasks: Open Service Applications", "command": "ace_media_open_applications"},
     {"caption": "Preferences: AceMediaTasks Settings", "command": "edit_settings", "args": {"base_file": "${packages}/AceMediaTasks/AceMediaTasks.sublime-settings", "default": "{\n\t\"service_tokens\": {}\n}\n"}}
