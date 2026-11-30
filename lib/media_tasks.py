@@ -16,6 +16,8 @@ SERVICES = {
     'kling': ('Kling', 'video', 'video_url'),
     'veo': ('Veo', 'video', 'video_url'),
     'hailuo': ('Hailuo', 'video', 'video_url'),
+    'happyhorse': ('HappyHorse', 'video', 'video_url'),
+    'wan': ('Wan', 'video', 'video_url'),
 }
 
 
@@ -46,25 +48,33 @@ def media_links(service, task_id, record):
         rows = [data.get('content')] if isinstance(data, dict) else []
     elif service == 'kling':
         rows = [result]
+    elif service == 'wan':
+        completed = result.get('success') is True and result.get('state', 'completed') == 'completed'
+        rows = [result] if completed else []
     else:
         rows = data if isinstance(data, list) else []
     field = SERVICES[service][2]
     links = []
     for row in rows:
-        url = row.get(field) if isinstance(row, dict) else None
-        if not isinstance(url, str) or any(c in url for c in '\r\n\t'):
+        if not isinstance(row, dict) or (service == 'happyhorse' and row.get('state') != 'succeeded'):
             continue
-        try:
-            parsed = urlsplit(url)
-            if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
-                continue
-        except ValueError:
-            continue
-        if url not in links:
+        url = public_url(row.get(field))
+        if url and url not in links:
             links.append(url)
     if not links:
         raise ValueError('This task has no public asset URL yet. Check its status in your service account.')
     return links
+
+
+def public_url(url):
+    if not isinstance(url, str) or any(char in url for char in '\r\n\t'):
+        return None
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme == 'https' and parsed.hostname and not parsed.username and not parsed.password:
+            return url
+    except ValueError:
+        return None
 
 
 def markdown(service, index, url):

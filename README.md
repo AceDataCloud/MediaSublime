@@ -28,7 +28,7 @@ For a source installation, clone this repository as `AceMediaTasks` directly ins
    ```
 
    You may also set `ACEDATACLOUD_API_TOKEN` in the environment that starts Sublime Text. A service-specific value takes precedence. [Manage service applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen).
-2. Select a task ID in a document or place the caret where you want the link. Run **Ace Media Tasks: Insert Result as Markdown**, choose the service and confirm the task ID. The service picker shows its artwork. The plugin checks the task ID in the response and inserts only a public HTTPS asset link.
+2. Select a task ID in a document or place the caret where you want the link. Pick a service from **Ace Media Tasks: Insert Result as Markdown**, or search for the product name to open its command directly. Confirm the task ID. The service picker shows product artwork. The plugin checks the task ID in the response and inserts only a public HTTPS asset link.
 
 | Service | Settings key | Result |
 | --- | --- | --- |
@@ -42,6 +42,10 @@ For a source installation, clone this repository as `AceMediaTasks` directly ins
 | Kling | `kling` | Video link |
 | Veo | `veo` | Video link |
 | Hailuo | `hailuo` | Video link |
+| HappyHorse | `happyhorse` | Completed video link |
+| Wan | `wan` | Completed video link |
+
+New picker artwork comes from the corresponding product projects. [HappyHorse](https://github.com/AceDataCloud/HappyHorseDify/blob/eb30867fe822a2c3740d2c5f0b11dbf59692c641/_assets/icon.jpg) · [Wan](https://github.com/AceDataCloud/WanDify/blob/df6a5a0b7fc575f2c5305bda394686b66e6c8ca1/_assets/icon.png)
 
 ## Network access
 

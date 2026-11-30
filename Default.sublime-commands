@@ -1,5 +1,17 @@
 [
     {"caption": "Ace Media Tasks: Insert Result as Markdown", "command": "ace_media_insert_task"},
+    {"caption": "Ace Media Tasks: ACE Music - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "acemusic"}},
+    {"caption": "Ace Media Tasks: Suno - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "suno"}},
+    {"caption": "Ace Media Tasks: Nano Banana - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "nano-banana"}},
+    {"caption": "Ace Media Tasks: GPT Image - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "openai"}},
+    {"caption": "Ace Media Tasks: Seedream - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "seedream"}},
+    {"caption": "Ace Media Tasks: FLUX - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "flux"}},
+    {"caption": "Ace Media Tasks: Seedance - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "seedance"}},
+    {"caption": "Ace Media Tasks: Kling - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "kling"}},
+    {"caption": "Ace Media Tasks: Veo - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "veo"}},
+    {"caption": "Ace Media Tasks: Hailuo - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "hailuo"}},
+    {"caption": "Ace Media Tasks: HappyHorse - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "happyhorse"}},
+    {"caption": "Ace Media Tasks: Wan - Insert Result as Markdown", "command": "ace_media_insert_task", "args": {"service": "wan"}},
     {"caption": "Ace Media Tasks: Open Service Applications", "command": "ace_media_open_applications"},
     {"caption": "Preferences: AceMediaTasks Settings", "command": "edit_settings", "args": {"base_file": "${packages}/AceMediaTasks/AceMediaTasks.sublime-settings", "default": "{\n\t\"service_tokens\": {}\n}\n"}}
 ]
