@@ -6,10 +6,17 @@ Insert an existing media task's output into a Markdown document in Sublime Text.
 
 ![Sublime Text shows the Nano Banana service image in the command palette](screenshots/service-picker.png)
 
+## Install the author release
+
+1. Download `AceMediaTasks.sublime-package` from the [latest author release](https://github.com/AceDataCloud/MediaSublime/releases/latest).
+2. In Sublime Text, choose **Preferences → Browse Packages**. Move up one directory from `Packages` and place the downloaded file in `Installed Packages`.
+3. Restart Sublime Text and look for **Ace Media Tasks: Insert Result as Markdown** in the Command Palette.
+
+For a source installation, clone this repository as `AceMediaTasks` directly inside `Packages`. The default Package Control listing is pending review in [#9682](https://github.com/sublimehq/package_control_channel/pull/9682).
+
 ## Use the command
 
-1. Install **AceMediaTasks** with Package Control when available, or choose **Preferences → Browse Packages** and clone this repository as `AceMediaTasks` inside the `Packages` directory for a manual installation.
-2. Open **Preferences: AceMediaTasks Settings** from the Command Palette. Add only the services you use to your personal settings. For example:
+1. Open **Preferences: AceMediaTasks Settings** from the Command Palette. Add only the services you use to your personal settings. For example:
 
    ```json
    {
@@ -21,7 +28,7 @@ Insert an existing media task's output into a Markdown document in Sublime Text.
    ```
 
    You may also set `ACEDATACLOUD_API_TOKEN` in the environment that starts Sublime Text. A service-specific value takes precedence. [Manage service applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen).
-3. Select a task ID in a document or place the caret where you want the link. Run **Ace Media Tasks: Insert Result as Markdown**, choose the service and confirm the task ID. The service picker shows its artwork. The plugin checks the task ID in the response and inserts only a public HTTPS asset link.
+2. Select a task ID in a document or place the caret where you want the link. Run **Ace Media Tasks: Insert Result as Markdown**, choose the service and confirm the task ID. The service picker shows its artwork. The plugin checks the task ID in the response and inserts only a public HTTPS asset link.
 
 | Service | Settings key | Result |
 | --- | --- | --- |
